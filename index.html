@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoidberg Consulting Group · AI Systems Engineering, Buenos Aires</title>
+<meta name="description" content="Zoidberg Consulting Group is an independent AI systems engineering and consulting studio in Buenos Aires, Argentina. Multi-agent orchestration, realtime voice agents, and hybrid local and cloud GPU inference.">
+<meta name="theme-color" content="#111110">
+<meta property="og:title" content="Zoidberg Consulting Group">
+<meta property="og:description" content="Independent AI systems engineering and consulting studio based in Buenos Aires, Argentina.">
+<meta property="og:url" content="https://zoidbergcg.com">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://zoidbergcg.com/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111110'/%3E%3Cpath d='M18 19h28v6.5L28.5 45H46v6H18v-6.5L35.5 25H18z' fill='%23e9e4d8'/%3E%3Crect x='18' y='51' width='10' height='2.5' fill='%23c8a46a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #111110;
+    --bg-2: #171715;
+    --ink: #ece8df;
+    --muted: #a39f95;
+    --faint: #6f6c65;
+    --line: #2a2926;
+    --accent: #c8a46a;
+    --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+    --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --max: 1180px;
+    --pad: clamp(20px, 5vw, 56px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+  .label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Header */
+  header { border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand svg { display: block; }
+  .brand span { font-weight: 500; font-size: 15px; letter-spacing: 0.01em; }
+  .nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { text-decoration: none; font-size: 14px; color: var(--muted); transition: color .15s; }
+  .nav ul a:hover { color: var(--ink); }
+  .nav .cta { color: var(--ink); border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+
+  /* Hero */
+  .hero { padding: clamp(72px, 11vw, 150px) 0 clamp(64px, 9vw, 120px); }
+  .hero .label { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; }
+  .hero .label::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(46px, 7.4vw, 104px);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    margin: 0 0 40px;
+    max-width: 16ch;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-row { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: end; }
+  .lede { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #cfcac0; margin: 0; max-width: 46ch; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px; border-radius: 2px;
+    font-size: 15px; font-weight: 500; text-decoration: none;
+    border: 1px solid var(--ink);
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .btn-primary { background: var(--ink); color: var(--bg); }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn-ghost { border-color: var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--muted); }
+
+  /* Sections */
+  section { border-top: 1px solid var(--line); }
+  .section { padding: clamp(64px, 8vw, 112px) 0; }
+  .sec-head { display: grid; grid-template-columns: 260px 1fr; gap: 32px; margin-bottom: clamp(40px, 5vw, 64px); }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(34px, 4.2vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin: 0;
+    max-width: 20ch;
+  }
+  .sec-head .label { padding-top: 12px; }
+
+  /* Practice */
+  .practice { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+  .item { padding: 40px 40px 44px 0; border-bottom: 1px solid var(--line); }
+  .item:nth-child(even) { padding-left: 40px; padding-right: 0; border-left: 1px solid var(--line); }
+  .item .num { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.1em; }
+  .item h3 { font-size: 22px; font-weight: 500; line-height: 1.3; margin: 18px 0 12px; letter-spacing: -0.005em; }
+  .item p { margin: 0; color: var(--muted); font-size: 16px; max-width: 48ch; }
+
+  /* Approach */
+  .approach { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
+  .step { padding: 36px 36px 8px 0; }
+  .step + .step { padding-left: 36px; border-left: 1px solid var(--line); }
+  .step .num { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.1em; }
+  .step h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; margin: 14px 0 10px; }
+  .step p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  /* Contact */
+  .contact { background: var(--bg-2); }
+  .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: end; }
+  .contact h2 { font-size: clamp(40px, 5.6vw, 76px); max-width: 12ch; }
+  .contact h2 em { font-style: italic; color: var(--accent); }
+  .contact p { color: var(--muted); margin: 24px 0 0; max-width: 44ch; }
+  .mail {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(26px, 3vw, 40px);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+    transition: border-color .15s, color .15s;
+    word-break: break-all;
+  }
+  .mail:hover { color: var(--accent); border-color: var(--accent); }
+  .mail-meta { display: flex; justify-content: space-between; margin-top: 14px; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 28px; padding-bottom: 28px; flex-wrap: wrap; }
+  .foot .label { font-size: 11.5px; }
+
+  @media (max-width: 860px) {
+    .nav ul li:not(:last-child) { display: none; }
+    .hero-row, .sec-head, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+    .hero-actions { justify-content: flex-start; }
+    .sec-head .label { padding-top: 0; }
+    .practice { grid-template-columns: 1fr; }
+    .item, .item:nth-child(even) { padding: 32px 0; border-left: 0; }
+    .approach { grid-template-columns: 1fr; }
+    .step, .step + .step { padding: 28px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Zoidberg Consulting Group">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#ece8df"/><path d="M18 19h28v6.5L28.5 45H46v6H18v-6.5L35.5 25H18z" fill="#111110"/><rect x="18" y="51" width="10" height="2.5" fill="#a07f45"/></svg>
+      <span>Zoidberg Consulting Group</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#practice">Practice</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a class="cta" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="label">AI systems engineering &amp; consulting · Buenos Aires</div>
+    <h1>Agent systems, built to <em>run in production.</em></h1>
+    <div class="hero-row">
+      <p class="lede">Zoidberg Consulting Group is an independent studio that designs, builds, and operates AI agent systems: multi-agent orchestration, realtime voice workflows, and the GPU inference infrastructure they run on.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:contact@zoidbergcg.com">Start a conversation</a>
+        <a class="btn btn-ghost" href="#practice">What we do</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="practice">
+    <div class="wrap section">
+      <div class="sec-head">
+        <div class="label">01 / Practice</div>
+        <h2>Four areas, one engineering discipline.</h2>
+      </div>
+      <div class="practice">
+        <article class="item">
+          <div class="num">01</div>
+          <h3>Autonomous multi-agent orchestration &amp; tool-use pipelines</h3>
+          <p>Coordinating agents that plan, call tools, hand off work, and recover from failure, with clear boundaries, logging, and human checkpoints where they matter.</p>
+        </article>
+        <article class="item">
+          <div class="num">02</div>
+          <h3>Realtime voice &amp; multimodal agent workflows</h3>
+          <p>Low-latency speech interfaces and workflows that combine voice, text, and vision, from streaming pipelines to the glue that connects them to real systems.</p>
+        </article>
+        <article class="item">
+          <div class="num">03</div>
+          <h3>Hybrid local &amp; cloud GPU inference infrastructure</h3>
+          <p>Serving open models on local GPUs alongside cloud APIs: routing, proxies, capacity, and cost-aware fallbacks across both.</p>
+        </article>
+        <article class="item">
+          <div class="num">04</div>
+          <h3>Custom AI automation &amp; technical advisory</h3>
+          <p>Purpose-built automations for specific workflows, and hands-on technical advice on architecture, model choice, and deployment.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap section">
+      <div class="sec-head">
+        <div class="label">02 / Approach</div>
+        <h2>Small scope, working systems, honest engineering.</h2>
+      </div>
+      <div class="approach">
+        <div class="step">
+          <div class="num">01</div>
+          <h3>Understand</h3>
+          <p>Start from the actual workflow, constraints, and hardware, not from a demo.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3>Build</h3>
+          <p>Ship a working system early, then harden it with evaluation, observability, and failure handling.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3>Operate</h3>
+          <p>Keep it running: monitor behavior, tune routing and models, and document how it works.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap section">
+      <div class="contact-grid">
+        <div>
+          <div class="label" style="margin-bottom:24px">03 / Contact</div>
+          <h2>Have a system in <em>mind?</em></h2>
+          <p>Tell us what you are building and where it gets stuck. We reply by email.</p>
+        </div>
+        <div>
+          <a class="mail" href="mailto:contact@zoidbergcg.com">contact@zoidbergcg.com</a>
+          <div class="mail-meta">
+            <span class="label">Email</span>
+            <span class="label">Buenos Aires, Argentina</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="label">&copy; 2026 Zoidberg Consulting Group · Buenos Aires, Argentina</span>
+    <span class="label">zoidbergcg.com</span>
+  </div>
+</footer>
+
+</body>
+</html>
